@@ -215,7 +215,9 @@ private:
   void draw_meas(QGraphicsScene* scene, const Edge& edge) const;
   void draw_door(QGraphicsScene* scene, const Edge& edge) const;
   void draw_fiducials(QGraphicsScene* scene) const;
-  void draw_polygons(QGraphicsScene* scene) const;
+  void draw_polygons(
+    QGraphicsScene* scene,
+    const RenderingOptions* opts = nullptr) const;
 
   void draw_constraint(
     QGraphicsScene* scene,
@@ -226,7 +228,8 @@ private:
   void draw_polygon(
     QGraphicsScene* scene,
     const QBrush& brush,
-    const Polygon& polygon) const;
+    const Polygon& polygon,
+    const RenderingOptions* opts = nullptr) const;
 
   void add_door_swing_path(
     QPainterPath& path,

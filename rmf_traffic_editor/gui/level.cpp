@@ -1092,7 +1092,7 @@ void Level::add_door_swing_path(
 void Level::draw_polygon(
   QGraphicsScene* scene,
   const QBrush& brush,
-  const Polygon& polygon) const
+  const Polygon& polygon, const RenderingOptions* opts) const
 {
   QBrush selected_brush(QColor::fromRgbF(1.0, 0.0, 0.0, 0.5));
 
@@ -1112,7 +1112,9 @@ void Level::draw_polygon(
     polygon.selected ? selected_brush : brush);
 }
 
-void Level::draw_polygons(QGraphicsScene* scene) const
+void Level::draw_polygons(
+  QGraphicsScene* scene,
+  const RenderingOptions* opts) const
 {
   const QBrush floor_brush(QColor::fromRgbF(0.9, 0.9, 0.9, 0.8));
   const QBrush hole_brush(QColor::fromRgbF(0.3, 0.3, 0.3, 0.5));
@@ -1120,15 +1122,17 @@ void Level::draw_polygons(QGraphicsScene* scene) const
   // first draw the floor polygons
   for (const auto& polygon : polygons)
   {
-    if (polygon.type == Polygon::FLOOR)
-      draw_polygon(scene, floor_brush, polygon);
+
+    if ((opts->show_floors) && (polygon.type == Polygon::FLOOR))
+      draw_polygon(scene, floor_brush, polygon, opts);
+
   }
 
   // now draw the holes
   for (const auto& polygon : polygons)
   {
     if (polygon.type == Polygon::HOLE)
-      draw_polygon(scene, hole_brush, polygon);
+      draw_polygon(scene, hole_brush, polygon, opts);
   }
 
 #if 0
@@ -1212,7 +1216,7 @@ void Level::draw(
     }
   }
 
-  draw_polygons(scene);
+  draw_polygons(scene, &rendering_options);
 
   for (auto& layer : layers)
     layer.draw(scene, drawing_meters_per_pixel, coordinate_system);

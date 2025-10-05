@@ -375,6 +375,11 @@ Editor::Editor()
   view_tiles_action->setCheckable(true);
   view_tiles_action->setChecked(true);
 
+  view_floors_action = 
+    view_menu->addAction("&Floors", this, &Editor::view_floors);
+  view_floors_action->setCheckable(true);
+  view_floors_action->setChecked(true);
+
   view_menu->addSeparator();
 
   view_menu->addAction("&Reset zoom level", this, &Editor::zoom_reset);
@@ -930,6 +935,12 @@ void Editor::view_models()
 void Editor::view_tiles()
 {
   map_view->set_show_tiles(view_tiles_action->isChecked());
+  create_scene();
+}
+
+void Editor::view_floors()
+{
+  rendering_options.show_floors = view_floors_action->isChecked();
   create_scene();
 }
 
